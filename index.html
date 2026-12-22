@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Phoenix raffle design test</title><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet"><style>:root{--hf:'Mona Sans',sans-serif;--hs:normal;--hw:900;--hx:115%;--ls:-.035em;--bf:'Mona Sans',sans-serif;--nf:'Mona Sans',monospace;--tt:none}
+.px{--u:32px;--ink:#2A2A2A;--mut:#5C5C58;--or:#F47F25;--line:#E5E5E0;--red:#C4241A;color:var(--ink);font-family:var(--bf);font-size:14px;line-height:24px;max-width:704px;padding:32px;color-scheme:light;
+ background:#FAFAF8 linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.px *{box-sizing:border-box;border-radius:0}
+.px{font-family:var(--bf)}.px h2{font:var(--hs) var(--hw) 24px/32px var(--hf);font-stretch:var(--hx);text-transform:var(--tt);letter-spacing:var(--ls);margin:0 0 32px}
+.px section{margin-bottom:64px}.px section:last-child{margin:0}
+.lbl{font-size:11px;line-height:16px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;white-space:nowrap}
+.mono{font-family:var(--nf);font-variant-numeric:normal}
+.i{width:24px;height:24px;fill:currentColor;flex:none;display:block}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:0 32px}
+.wrap{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px}.wrap:last-child{margin-bottom:0}
+/* flat button: never moves. no hover change, press = goes dark, never an inner border */
+.b{font:800 14px/24px var(--bf);text-transform:uppercase;letter-spacing:.06em;height:48px;padding:0 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin:0;white-space:nowrap}
+.b.pri{background:var(--or)}.b.dk{background:var(--ink);color:#fff}.b.bad{color:var(--red)}
+.b.sm{height:32px;padding:0 12px;font-size:12px}.b.ico{width:48px;padding:0}
+.b.q{border-color:transparent;background:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.b:active,.b.p{background:var(--ink);color:#fff;box-shadow:none}.b.dk:active{background:#fff;color:var(--ink)}
+.px :focus-visible,.px .f{outline:4px solid var(--or);outline-offset:0}
+.b:disabled{background:var(--line);color:#6B6B66;border-color:#A3A39D;box-shadow:none;cursor:not-allowed}
+/* field: 16 label + 48 box = 2 units, + 1 unit always kept for the message */
+.fd{display:block;height:96px;min-width:0}
+.bx{display:flex;align-items:center;height:48px;border:2px solid var(--ink);background:#fff;position:relative}
+.bx input,.ta{font:400 14px/24px var(--bf);color:var(--ink);border:0;background:none;width:100%;min-width:0;height:100%;padding:0 14px;outline:0!important;margin:0}
+.bx input.mono{font-family:var(--nf);font-variant-numeric:normal}
+.bx input::placeholder,.ta::placeholder{color:#74746E;opacity:1}
+.px .bx:focus-within,.px .bx.f,.px .bx:focus-visible{outline:2px solid var(--or);border-color:var(--or)}
+.bx .ad{flex:none;width:46px;height:100%;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--ink);padding:0;font:700 14px/24px var(--nf);font-variant-numeric:normal}
+.bx .ad.l{border-right:2px solid var(--ink)}.bx .ad.r{border-left:2px solid var(--ink)}
+.bx button.ad{cursor:pointer}.bx button.ad:active{background:var(--ink);color:#fff}.px .bx button.ad:focus-visible{outline:0;background:var(--line)}
+.msg{font-size:12px;line-height:16px;color:var(--mut);padding-top:4px;display:block}
+.err .bx{border-color:var(--red)}.err .msg{color:var(--red);font-weight:600}
+.off .bx{background:var(--line);border-color:#A3A39D;box-shadow:none}.off input{color:#6B6B66;cursor:not-allowed}
+.ro .bx{background:none;border-color:transparent transparent var(--ink);box-shadow:none}.ro input{padding:0}
+.ta{display:block;border:2px solid var(--ink);background:#fff;height:112px;padding:10px 14px;resize:none}
+.px .ta:focus{outline:2px solid var(--or)!important;border-color:var(--or)}
+/* select */
+.sel{position:relative}.sel>button{width:100%;font:400 14px/24px var(--bf);color:var(--ink);text-align:left;padding:0 0 0 14px;cursor:pointer;justify-content:space-between}
+.sel .i{margin-right:11px}
+.mn{position:absolute;z-index:5;left:0;right:0;top:46px;background:#fff;border:2px solid var(--ink);margin:0;padding:0;list-style:none}.mn[hidden]{display:none}
+.mn li{height:48px;padding:0 11px 0 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}.mn .i{margin:0;visibility:hidden}
+.mn li+li{border-top:2px solid var(--line)}.mn li.at span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mn [aria-selected=true]{background:var(--or);font-weight:600}.mn [aria-selected=true] .i{visibility:visible}
+/* choices */
+.ch{display:flex;align-items:center;gap:12px;height:48px;cursor:pointer;width:max-content;max-width:100%}
+.ch input{position:absolute;opacity:0;width:1px;height:1px}
+.ch .m{width:24px;height:24px;border:2px solid var(--ink);background:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.ch .m .i{width:20px;height:20px;visibility:hidden}
+.ch input:checked+.m{background:var(--or);box-shadow:none}.ch input:checked+.m .i{visibility:visible}
+.ch .rd::after{content:"";width:10px;height:10px;background:var(--ink);visibility:hidden}.ch input:checked+.rd::after{visibility:visible}
+.ch .tw{width:48px;justify-content:flex-start}.ch .tw::after{content:"";width:20px;height:20px;background:var(--ink)}.ch input:checked+.tw{justify-content:flex-end}
+.ch input:focus-visible+.m{outline:4px solid var(--or)}.ch input:disabled~*{color:#6B6B66}.ch input:disabled+.m{background:var(--line);border-color:#A3A39D;box-shadow:none}
+.sg{display:flex}.sg .b{flex:1;margin-right:-2px;padding:0 8px}.sg .b:last-child{margin:0}.sg .b[aria-pressed=true]{background:var(--or)}.px .sg .b:focus-visible{outline:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.px .ch{margin:0}.g3>div:not(.fd){padding-bottom:16px}
+/* messages */
+.nt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:2px solid var(--ink);margin-bottom:16px;font-weight:600}
+.pg{height:16px;border:2px solid var(--ink);background:#fff}.pg i{display:block;height:100%;background:var(--or);border-right:2px solid var(--ink)}
+.pn{border:2px solid var(--ink);background:#fff}.pn header{height:64px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px}.pn header .lbl{color:#fff}
+.pn .bd{padding:32px 30px 0}.pn footer{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:flex-end;border-top:2px solid var(--ink);padding:22px 30px 14px}
+/* the moving key, unchanged */
+.slot{position:relative;height:64px;width:160px;cursor:pointer;background:var(--ink);border:0;padding:0}.slot::after{content:"";position:absolute;inset:-8px 0 0}
+.slot span{position:absolute;inset:0;border:2px solid var(--ink);background:var(--or);color:var(--ink);font:800 14px/24px var(--bf);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(-8px);transition:transform 120ms cubic-bezier(.2,2.1,.45,1)}
+.slot:hover span{transform:translateY(-5px);transition:transform 50ms}.slot:active span{transform:none;transition:transform 40ms}
+@media(max-width:560px){.px{padding:16px}.pn .bd{padding:32px 14px 0}.pn footer{padding:22px 14px 14px}}
+@media(prefers-reduced-motion:reduce){.slot span{transition:none!important}}
+
+.rf.px{max-width:none;padding:0;background-position:calc(50% + 16px) 0}
+.rf .in{max-width:1216px;margin:0 auto;padding:0 32px}
+.rf a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+.tp{background:var(--ink);color:#fff;border-bottom:4px solid var(--or)}
+.tp .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.br{font:var(--hs) var(--hw) 24px/32px var(--hf);font-stretch:var(--hx);text-transform:var(--tt);letter-spacing:var(--ls);white-space:nowrap}
+.tp nav{display:flex;gap:32px}.tp nav a{font-weight:800;font-size:12px;line-height:48px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}.tp nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:32px;padding-top:64px!important;padding-bottom:64px!important;align-items:stretch}
+/* hero */
+.hl{display:flex;flex-direction:column;height:100%}
+.rf h1{font:var(--hs) var(--hw) calc(min(144px,calc((100vw - 576px)/4.1))*var(--z,1))/.88 var(--hf);font-stretch:var(--hx);text-transform:var(--tt);letter-spacing:var(--ls);margin:-6px 0 0 -4px}
+.rf h1 small{display:block;font-size:.42em;line-height:1.1;letter-spacing:var(--ls);margin-bottom:8px}
+.hl p{margin:24px 0 32px;font-size:16px;max-width:56ch;text-wrap:balance}
+.pic{flex:1 1 256px;min-height:256px;border:2px solid var(--ink);position:relative;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* keys */
+.ks{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding-top:8px}
+.px .slot{width:100%}.px .ks .slot{width:calc(100% + 2px)}.px .ks .slot:last-child{width:100%}.slot[aria-pressed=false] span{background:#fff}
+.slot[aria-pressed=true] span,.slot[aria-pressed=true]:hover span{transform:none;transition:transform 40ms}
+.ks .slot span{flex-direction:column;gap:0;letter-spacing:0;text-transform:none;font-size:20px;line-height:24px}
+.ks .slot small{font:700 12px/16px var(--nf);font-variant-numeric:normal}
+.buy .bd{padding:30px 30px 22px!important}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;height:64px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:32px}
+.tot b{font:700 32px/48px var(--nf);font-variant-numeric:normal}.tot .d{font-size:14px;line-height:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.buy .ch{width:100%}.buy .slot.go span{font-size:16px}
+.rf section{margin:0;padding:64px 0;border-top:2px solid var(--ink)}
+.pz{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.pz>div{border:2px solid var(--ink);background:#fff;min-height:192px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.pz h3,.dt h3{font:var(--hs) var(--hw) 32px/32px var(--hf);font-stretch:var(--hx);text-transform:var(--tt);letter-spacing:var(--ls);margin:8px 0 0}
+.pz .ph2{background:none;border-style:dashed;color:var(--mut)}.pz .ph2 h3{font-size:24px}.pz p,.dt p{margin:0;max-width:52ch}
+.dt{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:#fff}.dt>div{padding:30px}.dt>div+div{border-left:2px solid var(--ink)}.dt p{margin-top:16px}
+.qa{border:2px solid var(--ink);background:#fff}.qa details+details{border-top:2px solid var(--ink)}
+.qa summary{height:64px;padding:0 20px 0 30px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none;font-size:16px}
+.qa summary::-webkit-details-marker{display:none}.px .qa summary:focus-visible{outline:0}.qa summary:hover span,.qa summary:focus-visible span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.qa p{margin:0;padding:0 30px 30px;max-width:72ch}.qa .i:last-child{display:none}.qa [open] .i{display:none}.qa [open] .i:last-child{display:block}
+.ft{background:var(--ink);color:#D6D6D0;padding:32px 0;font-size:12px}.ft .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:1215px){.rf.px{background-position:0 0}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.rf h1{font-size:calc(min(144px,21vw)*var(--z,1))}.pic{flex:none;aspect-ratio:640/416;min-height:0}.pz{grid-template-columns:1fr 1fr}.pz>:first-child{grid-column:1/-1}}
+@media(max-width:560px){.rf .in{padding:0 16px}.tp nav a:not(:last-child){display:none}.hero{padding-top:32px!important}
+.buy .bd{padding:22px 14px 14px!important}.two{grid-template-columns:1fr}.pz,.dt{grid-template-columns:1fr}.dt>div+div{border-left:0;border-top:2px solid var(--ink)}.pz>div,.dt>div{padding:22px 14px}.qa summary{padding:0 14px;font-size:14px}.qa p{padding:0 14px 22px}}
+
+.px{font-weight:500}
+.lbl{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
+.b,.slot span{font-weight:800;letter-spacing:-.01em;text-transform:none;font-size:16px}.b.sm{font-size:13px;font-weight:700}
+.tp nav a{font-weight:700;font-size:14px;letter-spacing:0;text-transform:none}
+.bx input{font-weight:500}.qa summary{font-weight:800}
+.rf h1{font-size:calc((min(100vw,1216px) - 592px)*var(--z,.2));line-height:.96;margin:-6px 0 0 -4px;white-space:nowrap}
+@media(max-width:1000px){.rf h1{font-size:calc((100vw - 80px)*var(--z,.2))}}@media(max-width:560px){.rf h1{font-size:calc((100vw - 40px)*var(--z,.2))}}
+.br{font-size:24px}.px.rf h2{font-size:40px;line-height:48px;margin-bottom:24px}.pz h3,.dt h3,.pz .ph2 h3{font-size:28px;line-height:32px;margin-top:4px}
+.tot b{font-weight:900;font-size:40px;letter-spacing:-.03em}.ks .slot span{font-weight:900;font-size:22px}.ks .slot small{font-weight:700}.buy .slot.go span{font-size:18px}
+body{margin:0;background:#FAFAF8}.px.fbar{position:sticky;top:0;z-index:9;max-width:none;padding:8px 32px;background:#FAFAF8;border-bottom:2px solid #2A2A2A}.fbar .sg{overflow-x:auto;max-width:1152px;margin:auto}.fbar .b{flex:1 0 auto}</style></head><body><div class="px" style="max-width:none;padding:8px 16px;background:#FFD23F;font:600 14px/24px Inter,sans-serif;text-align:center;border-bottom:2px solid #2A2A2A">Design test, not a real raffle. Nothing is charged or sent.</div><div class="px fbar"><div class="sg"><button type="button" class="b sm" data-f="0" aria-pressed="true">Mona</button><button type="button" class="b sm" data-f="1" aria-pressed="false">Hubot</button><button type="button" class="b sm" data-f="2" aria-pressed="false">Archivo</button><button type="button" class="b sm" data-f="3" aria-pressed="false">Epilogue</button><button type="button" class="b sm" data-f="4" aria-pressed="false">Work</button><button type="button" class="b sm" data-f="5" aria-pressed="false">Onest</button><button type="button" class="b sm" data-f="6" aria-pressed="false">Red Hat</button><button type="button" class="b sm" data-f="7" aria-pressed="false">Dela</button></div></div><div class="px rf">
+<header class="tp"><div class="in"><span class="br">Phoenix Bikes</span><nav><a href="#prizes">Prizes</a><a href="#rules">Rules</a><a href="#top">Event Tickets</a></nav></div></header>
+<main><div class="in hero" id="top">
+<div class="hl"><h1>Win a trip<br>to France</h1><p>Every ticket funds Phoenix Bikes youth programs, and every ticket could win. We draw by March 19.</p><div class="pic"><svg viewBox="0 0 640 416" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#07A9F8" d="M-400-400h1440V352H-400z"/><path fill="#FAFAF8" d="M-400 352h1440v96H-400z"/><path fill="#F47F25" d="M288 64h96v96h-96z"/>
+<path fill="#FAFAF8" d="M64 96h32V64h96v32h32v32H64zM576 128h32V96h200v64H576z"/>
+<path fill="#2A2A2A" d="M477 24h6v36h3l8 122 16 74 50 96h-36l-14-32c-8-14-52-14-60 0l-14 32h-36l50-96 16-74 8-122h3zM440 252h80v12h-80zM460 178h40v10h-40zM-400 350h1440v4H-400z"/><path fill="#07A9F8" d="M480 200l11 44h-22zM456 272h48l8 20c-20-8-44-8-64 0z"/>
+<path transform="translate(48 194) scale(1.25)" fill="none" stroke="#2A2A2A" stroke-width="6" stroke-linecap="square" d="M34 52h28l20 20v28l-20 20H34l-20-20V72zM162 52h28l20 20v28l-20 20h-28l-20-20V72zM48 86L80 40h70L104 86H48M104 86L74 26M60 26h28M176 86L146 16h24v12"/></svg></div></div>
+<form class="pn buy" id="tickets" novalidate><header><span class="lbl">Buy raffle tickets</span></header>
+<div class="bd" id="f1"><span class="lbl">How many</span><div class="ks"><button type="button" class="slot" data-n="1" aria-pressed="true" aria-label="1 ticket, $50 each"><span>1<small>$50 ea</small></span></button><button type="button" class="slot" data-n="2" aria-pressed="false" aria-label="2 tickets, $45 each"><span>2<small>$45 ea</small></span></button><button type="button" class="slot" data-n="3" aria-pressed="false" aria-label="3 tickets, $40 each"><span>3<small>$40 ea</small></span></button><button type="button" class="slot" data-n="4" aria-pressed="false" aria-label="4 tickets, $35 each"><span>4<small>$35 ea</small></span></button><button type="button" class="slot" data-n="5" aria-pressed="false" aria-label="5 tickets, $30 each"><span>5<small>$30 ea</small></span></button></div>
+<div class="fd" style="margin-top:32px"><span class="lbl">Or any number</span><div class="bx"><button type="button" class="ad l" id="mi" aria-label="One less"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13H5v-2h14z"/></svg></button><input class="mono" id="qt" style="text-align:center" inputmode="numeric" maxlength="3" value="1" aria-label="Number of tickets"><button type="button" class="ad r" id="pl" aria-label="One more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button></div></div>
+<div class="two"><label class="fd "><span class="lbl">Full name</span><span class="bx "><input id="nm" autocomplete="name"></span><span class="msg"></span></label><label class="fd "><span class="lbl">Email</span><span class="bx "><input id="em" type="email" autocomplete="email"></span><span class="msg"></span></label></div>
+<label class="ch"><input type="checkbox" name="age"  ><span class="m ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19L21 7l-1.41-1.41z"/></svg></span><span>I'm 18 or older and not paid Phoenix Bikes staff.</span></label><span class="msg" id="am" style="height:32px;color:var(--red);font-weight:600"></span>
+<div class="tot"><div class="d"><span id="ln"></span><br><span id="sv" style="font-weight:600"></span></div><b id="tt" aria-live="polite"></b></div>
+<button class="slot go"><span id="go"></span></button>
+<span class="msg" style="padding-top:12px">Raffle tickets aren't tax-deductible.</span></div>
+<div class="bd" id="f2" tabindex="-1" style="outline:0" hidden><div class="nt" style="background:#2BB673"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg><span id="ok"></span></div><p style="margin:16px 0 32px" id="okp"></p><button type="button" class="b" id="ag">Buy More</button></div></form></div>
+<div class="in"><section id="prizes"><h2>Prizes</h2><div class="pz"><div><div><span class="lbl">Grand prize</span><h3>Trip to France</h3></div><p>[Dates, what's included and the value go here]</p></div><div class="ph2"><div><span class="lbl">Second prize</span><h3>[Prize]</h3></div><p>[Value]</p></div><div class="ph2"><div><span class="lbl">Third prize</span><h3>[Prize]</h3></div><p>[Value]</p></div></div></section>
+<section><h2>What happens next</h2><div class="dt"><div><span class="lbl">Right away</span><h3>You get an email</h3><p>It confirms your purchase.</p></div><div><span class="lbl">By Mar 19, 11:59 PM</span><h3>We draw</h3><p>A ticket number is picked at random.</p></div><div><span class="lbl">By Mar 20, 10 AM</span><h3>Winners hear</h3><p>We contact winners directly.</p></div></div></section>
+<section id="rules"><h2>Rules</h2><div class="qa">
+<details open><summary><span>Who can enter?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13H5v-2h14z"/></svg></summary><p>Anyone 18 or older, including volunteers, board members, family, friends and Bikes & Bow Ties attendees. Paid Phoenix Bikes staff can't. We check the winner's age, and if they're under 18 we draw again.</p></details>
+<details ><summary><span>Do I pay tax if I win?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13H5v-2h14z"/></svg></summary><p>You might. The value of a prize could count as taxable income, and the winner pays any tax owed. For a prize worth more than $5,000, tax may be withheld and the prize is reported to the IRS on Form W-2G.</p></details>
+<details ><summary><span>Can I deduct my tickets?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 13H5v-2h14z"/></svg></summary><p>No. Raffle tickets aren't charitable contributions. If you give more than the ticket cost, the extra may be deductible.</p></details>
+</div></section></div></main>
+<footer class="ft"><div class="in"><span>Phoenix Bikes is a 501(c)(3) nonprofit. EIN 20-8842260.</span><span>Design mockup. No payment is taken.</span></div></footer></div><script>
+const P=[0,50,45,40,35,30],$=i=>document.getElementById(i),ks=[...document.querySelectorAll('.ks .slot')];let n=1;
+const set=(v,keep)=>{n=Math.min(999,Math.max(1,parseInt(v)||1));const e=P[Math.min(n,5)],t=e*n,s=50*n-t;if(!keep)$('qt').value=n;
+ks.forEach(k=>k.setAttribute('aria-pressed',+k.dataset.n===n));
+$('ln').textContent=n+(n>1?' tickets':' ticket')+' at $'+e;$('sv').textContent=s?'You save $'+s.toLocaleString():'';$('tt').textContent='$'+t.toLocaleString();$('go').textContent='Pay $'+t.toLocaleString()+' with PayPal'};
+ks.forEach(k=>k.onclick=()=>set(k.dataset.n));$('mi').onclick=()=>set(n-1);$('pl').onclick=()=>set(n+1);$('qt').oninput=e=>set(e.target.value,1);$('qt').onblur=()=>set(n);
+const age=document.querySelector('[name=age]'),bad=(i,m)=>{const f=$(i).closest('.fd');f.classList.toggle('err',!!m);f.querySelector('.msg').textContent=m;$(i).setAttribute('aria-invalid',!!m);return !!m};
+$('nm').oninput=()=>bad('nm','');$('em').oninput=()=>bad('em','');age.onchange=()=>$('am').textContent='';
+$('tickets').onsubmit=e=>{e.preventDefault();const a=bad('nm',$('nm').value.trim()?'':'Enter your name'),b=bad('em',/^\S+@\S+\.\S+$/.test($('em').value.trim())?'':'Enter a valid email'),c=!age.checked;$('am').textContent=c?'Check this box to enter':'';
+if(a||b||c){(a?$('nm'):b?$('em'):age).focus();return}
+$('ok').textContent="You're in with "+n+(n>1?' tickets.':' ticket.');$('okp').textContent='A confirmation would go to '+$('em').value.trim()+'. This is a mockup, so nothing was charged or sent.';$('f1').hidden=true;$('f2').hidden=false;$('f2').focus()};
+$('ag').onclick=()=>{$('f2').hidden=true;$('f1').hidden=false;set(1)};
+document.querySelectorAll('.rf nav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()});set(1);
+
+const fit=async(el,s)=>{const F=s['--hs']+' '+s['--hw']+' 100px '+s['--hf'];await document.fonts.load(F,'Win a trip to France');const w=t=>{const e=document.createElement('span');e.textContent=t;e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:'+F+';font-stretch:'+s['--hx']+';letter-spacing:'+s['--ls'];document.body.append(e);const r=e.getBoundingClientRect().width;e.remove();return r};
+el.style.setProperty('--z',(100/Math.max(w('Win a trip'),w('to France'))).toFixed(4))};
+const FS=[{"--hf": "'Mona Sans',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "115%", "--ls": "-.035em", "--bf": "'Mona Sans',sans-serif", "--nf": "'Mona Sans',monospace", "--tt": "none"}, {"--hf": "'Hubot Sans',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "115%", "--ls": "-.03em", "--bf": "'Mona Sans',sans-serif", "--nf": "'Mona Sans',monospace", "--tt": "none"}, {"--hf": "'Archivo',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "110%", "--ls": "-.035em", "--bf": "'Archivo',sans-serif", "--nf": "'Archivo',monospace", "--tt": "none"}, {"--hf": "'Epilogue',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "100%", "--ls": "-.045em", "--bf": "'Epilogue',sans-serif", "--nf": "'Epilogue',monospace", "--tt": "none"}, {"--hf": "'Work Sans',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "100%", "--ls": "-.045em", "--bf": "'Work Sans',sans-serif", "--nf": "'Work Sans',monospace", "--tt": "none"}, {"--hf": "'Onest',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "100%", "--ls": "-.04em", "--bf": "'Onest',sans-serif", "--nf": "'Onest',monospace", "--tt": "none"}, {"--hf": "'Red Hat Display',sans-serif", "--hs": "normal", "--hw": "900", "--hx": "100%", "--ls": "-.04em", "--bf": "'Red Hat Display',sans-serif", "--nf": "'Red Hat Display',monospace", "--tt": "none"}, {"--hf": "'Dela Gothic One',sans-serif", "--hs": "normal", "--hw": "400", "--hx": "100%", "--ls": "-.03em", "--bf": "'Inter',sans-serif", "--nf": "'Inter',monospace", "--tt": "none"}];const use=async i=>{const r=document.documentElement;for(const k in FS[i])r.style.setProperty(k,FS[i][k]);document.querySelectorAll('.fbar .b').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));return fit(r,FS[i])};document.querySelectorAll('.fbar .b').forEach((b,i)=>b.onclick=()=>use(i));use(0);</script></body></html>
